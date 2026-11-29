@@ -7,25 +7,30 @@
   "author": "Jovan Veljanoski <veljanoski.jovan100@gmail.com>",
   "scripts": {
     "build": "pnpm -r run build",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
     "check": "ultracite check",
     "fix": "ultracite fix"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "catalog:",
     "lefthook": "^2.1.16",
     "oxfmt": "^0.71.0",
     "oxlint": "^1.86.0",
     "typescript": "catalog:",
-    "ultracite": "7.12.2"
+    "ultracite": "7.12.2",
+    "vitest": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.9.0",
+      "version": "12.23.0",
       "onFail": "download"
     }
   },
   "engines": {
     "node": "26.x"
   },
-  "packageManager": "pnpm@12.9.0"
+  "packageManager": "pnpm@12.23.0"
 }

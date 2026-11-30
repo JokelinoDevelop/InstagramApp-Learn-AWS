@@ -5,7 +5,7 @@ import { ImagesService } from "./images.service.js";
 import type { UploadUrlSigner } from "./upload-url-signer.port.js";
 
 const createSigner = (): UploadUrlSigner => ({
-  signUploadUrl: vi.fn(({ key }) =>
+  signUploadUrl: vi.fn<UploadUrlSigner["signUploadUrl"]>(({ key }) =>
     Promise.resolve(`https://uploads.test/${key}`)
   ),
 });
@@ -26,7 +26,7 @@ describe("ImagesService.createUploadUrl", () => {
       contentType: "image/png",
       key: "image-1/cat.png",
     });
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       imageId: "image-1",
       uploadUrl: "https://uploads.test/image-1/cat.png",
     });

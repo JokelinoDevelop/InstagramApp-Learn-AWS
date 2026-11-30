@@ -15,6 +15,7 @@ export interface CreateUploadUrlResult {
   uploadUrl: string;
 }
 
+// Builds the object key for an image in S3 from the image id and filename.
 const buildObjectKey = (imageId: string, filename: string) =>
   `${imageId}/${filename}`;
 
@@ -32,9 +33,11 @@ export class ImagesService {
   ): Promise<CreateUploadUrlResult> {
     const imageId = this.#idGenerator.generate();
 
+    const imageObjectKey = buildObjectKey(imageId, input.filename);
+
     const uploadUrl = await this.#uploadUrlSigner.signUploadUrl({
       contentType: input.contentType,
-      key: buildObjectKey(imageId, input.filename),
+      key: imageObjectKey,
     });
 
     logger.info(UPLOAD_URL_GENERATED_EVENT, {

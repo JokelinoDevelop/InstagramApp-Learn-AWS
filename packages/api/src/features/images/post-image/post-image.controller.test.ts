@@ -13,7 +13,7 @@ const validBody = JSON.stringify({
   filename: "cat.png",
 });
 
-describe("PostImageController", () => {
+describe(PostImageController, () => {
   const createUploadUrl = vi.fn<ImagesService["createUploadUrl"]>();
   const controller = new PostImageController({ createUploadUrl });
 
@@ -28,13 +28,15 @@ describe("PostImageController", () => {
       uploadUrl: "https://uploads.test/image-1/cat.png",
     });
 
-    const response = await controller.handle(createEvent(validBody));
+    const createdEvent = createEvent(validBody);
+
+    const response = await controller.handle(createdEvent);
 
     expect(createUploadUrl).toHaveBeenCalledWith({
       contentType: "image/png",
       filename: "cat.png",
     });
-    expect(response).toEqual({
+    expect(response).toStrictEqual({
       body: JSON.stringify({
         imageId: "image-1",
         uploadUrl: "https://uploads.test/image-1/cat.png",
@@ -44,7 +46,9 @@ describe("PostImageController", () => {
   });
 
   it("returns 400 for a body that is not valid JSON", async () => {
-    const response = await controller.handle(createEvent("{not json"));
+    const createdEvent = createEvent("{not json");
+
+    const response = await controller.handle(createdEvent);
 
     expect(response.statusCode).toBe(400);
     expect(createUploadUrl).not.toHaveBeenCalled();
@@ -76,7 +80,7 @@ describe("PostImageController", () => {
 
     const response = await controller.handle(createEvent(validBody));
 
-    expect(response).toEqual({
+    expect(response).toStrictEqual({
       body: JSON.stringify({ message: "Internal Server Error" }),
       statusCode: 500,
     });

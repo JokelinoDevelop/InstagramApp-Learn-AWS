@@ -9,3 +9,13 @@ catalog:
   typescript: "7.0.2"
   vitest: "5.1.2"
   "@vitest/coverage-v8": "5.1.2"
+
+permissions:
+  ultracite:
+    skills: true
+
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { IMAGE_CONTENT_TYPES } from "../image.model.js";
 
-export const postImageRequestSchema = z.object({
+export const createImageUploadRequestSchema = z.object({
   contentType: z.enum(IMAGE_CONTENT_TYPES),
   filename: z
     .string()
@@ -14,4 +14,6 @@ export const postImageRequestSchema = z.object({
     .regex(/^(?!\.{1,2}$)[^/\\\u0000-\u001F\u007F]+$/u, "Invalid filename"),
 });
 
-export type PostImageRequest = z.infer<typeof postImageRequestSchema>;
+export type CreateImageUploadRequest = z.infer<
+  typeof createImageUploadRequestSchema
+>;

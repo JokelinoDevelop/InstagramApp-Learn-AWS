@@ -23,6 +23,8 @@ export const ok = <Body extends object>(body: Body) => json(200, body);
 
 export const badRequest = (message: string) => json(400, { message });
 
+export const notFound = (message: string) => json(404, { message });
+
 export const internalServerError = () =>
   json(500, { message: "Internal Server Error" });
 

@@ -1,8 +1,8 @@
 import type { APIGatewayProxyEventV2 } from "aws-lambda";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { ImagesService } from "../images.service.js";
-import { PostImageController } from "./post-image.controller.js";
+import { CreateImageUploadController } from "./create-image-upload.controller.js";
+import type { CreateImageUploadUseCase } from "./create-image-upload.use-case.js";
 
 const createEvent = (body: string | undefined) =>
   // SAFETY: the controller reads only `event.body`, so the other fields can be omitted.
@@ -13,17 +13,17 @@ const validBody = JSON.stringify({
   filename: "cat.png",
 });
 
-describe(PostImageController, () => {
-  const createUploadUrl = vi.fn<ImagesService["createUploadUrl"]>();
-  const controller = new PostImageController({ createUploadUrl });
+describe(CreateImageUploadController, () => {
+  const execute = vi.fn<CreateImageUploadUseCase["execute"]>();
+  const controller = new CreateImageUploadController({ execute });
 
   beforeEach(() => {
-    createUploadUrl.mockReset();
+    execute.mockReset();
     vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   it("returns 200 with the image id and upload URL", async () => {
-    createUploadUrl.mockResolvedValue({
+    execute.mockResolvedValue({
       imageId: "image-1",
       uploadUrl: "https://uploads.test/image-1/cat.png",
     });
@@ -32,7 +32,7 @@ describe(PostImageController, () => {
 
     const response = await controller.handle(createdEvent);
 
-    expect(createUploadUrl).toHaveBeenCalledWith({
+    expect(execute).toHaveBeenCalledWith({
       contentType: "image/png",
       filename: "cat.png",
     });
@@ -51,7 +51,7 @@ describe(PostImageController, () => {
     const response = await controller.handle(createdEvent);
 
     expect(response.statusCode).toBe(400);
-    expect(createUploadUrl).not.toHaveBeenCalled();
+    expect(execute).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -68,15 +68,15 @@ describe(PostImageController, () => {
       "filename with a slash",
       JSON.stringify({ contentType: "image/png", filename: "a/b.png" }),
     ],
-  ])("returns 400 and skips the service for %s", async (_case, body) => {
+  ])("returns 400 and skips the use case for %s", async (_case, body) => {
     const response = await controller.handle(createEvent(body));
 
     expect(response.statusCode).toBe(400);
-    expect(createUploadUrl).not.toHaveBeenCalled();
+    expect(execute).not.toHaveBeenCalled();
   });
 
-  it("returns a generic 500 when the service fails", async () => {
-    createUploadUrl.mockRejectedValue(new Error("signing failed"));
+  it("returns a generic 500 when the use case fails", async () => {
+    execute.mockRejectedValue(new Error("signing failed"));
 
     const response = await controller.handle(createEvent(validBody));
 

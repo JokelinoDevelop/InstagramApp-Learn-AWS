@@ -1,5 +1,5 @@
 // Lambda entry point and composition root: runs once per cold start and wires
-// real dependencies. Keep logic out of here; it belongs in the controller and service.
+// real dependencies. Keep logic out of here; it belongs in the controller and use case.
 import type { APIGatewayProxyEventV2 } from "aws-lambda";
 import { z } from "zod";
 
@@ -8,9 +8,9 @@ import { s3Client } from "../../../shared/aws/s3.client.js";
 import { loadConfig } from "../../../shared/config.js";
 import { uuidV7IdGenerator } from "../../../shared/id-generator/uuid-v7-id-generator.js";
 import { DynamoImagesRepository } from "../dynamo-images-repository.js";
-import { ImagesService } from "../images.service.js";
 import { S3UploadUrlSigner } from "../s3-upload-url-signer.js";
-import { PostImageController } from "./post-image.controller.js";
+import { CreateImageUploadController } from "./create-image-upload.controller.js";
+import { CreateImageUploadUseCase } from "./create-image-upload.use-case.js";
 
 const UPLOAD_URL_EXPIRES_IN_SECONDS = 10 * 60;
 
@@ -21,8 +21,8 @@ const config = loadConfig(
   })
 );
 
-const controller = new PostImageController(
-  new ImagesService(
+const controller = new CreateImageUploadController(
+  new CreateImageUploadUseCase(
     new S3UploadUrlSigner(
       s3Client,
       config.IMAGES_BUCKET_NAME,

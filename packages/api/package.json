@@ -6,8 +6,8 @@
   "type": "module",
   "scripts": {
     "prebuild": "rm -rf dist",
-    "build": "tsc --noEmit && esbuild health=src/features/health/health.handler.ts post-image=src/features/images/post-image/post-image.handler.ts --bundle --minify --sourcemap --platform=node --target=node26 --format=esm --main-fields=module,main --outdir=dist --out-extension:.js=.mjs",
-    "postbuild": "cd dist && zip health.zip health.mjs health.mjs.map && zip post-image.zip post-image.mjs post-image.mjs.map",
+    "build": "tsc --noEmit && esbuild health=src/features/health/health.handler.ts post-image=src/features/images/create-image-upload/create-image-upload.handler.ts get-image=src/features/images/get-image/get-image.handler.ts --bundle --minify --sourcemap --platform=node --target=node26 --format=esm --main-fields=module,main --outdir=dist --out-extension:.js=.mjs",
+    "postbuild": "cd dist && zip health.zip health.mjs health.mjs.map && zip post-image.zip post-image.mjs post-image.mjs.map && zip get-image.zip get-image.mjs get-image.mjs.map",
     "test": "vitest run",
     "test:watch": "vitest"
   },

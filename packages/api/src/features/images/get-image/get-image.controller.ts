@@ -10,14 +10,14 @@ import type { HttpResponse } from "../../../shared/http.js";
 import { logger } from "../../../shared/logger.js";
 import { toGetImageResponse } from "./get-image.response.js";
 import { getImageRequestSchema } from "./get-image.schema.js";
-import type { GetImageUseCase } from "./get-image.use-case.js";
+import type { GetImage } from "./get-image.use-case.js";
 
 const IMAGE_FETCH_FAILED_EVENT = "image_fetch_failed";
 
 export class GetImageController {
-  readonly #getImage: Pick<GetImageUseCase, "execute">;
+  readonly #getImage: GetImage;
 
-  constructor(getImage: Pick<GetImageUseCase, "execute">) {
+  constructor(getImage: GetImage) {
     this.#getImage = getImage;
   }
 

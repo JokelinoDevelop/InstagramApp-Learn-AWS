@@ -12,6 +12,7 @@ import { S3UploadUrlSigner } from "../s3-upload-url-signer.js";
 import { CreateImageUploadController } from "./create-image-upload.controller.js";
 import { CreateImageUploadUseCase } from "./create-image-upload.use-case.js";
 
+// 10 minutes
 const UPLOAD_URL_EXPIRES_IN_SECONDS = 10 * 60;
 
 const config = loadConfig(

@@ -21,7 +21,11 @@ const buildObjectKey = (imageId: string, filename: string) =>
   `${imageId}/${filename}`;
 
 /** Registers a pending image and issues the URL the client uploads its bytes to. */
-export class CreateImageUploadUseCase {
+export interface CreateImageUpload {
+  execute: (input: CreateImageUploadInput) => Promise<CreateImageUploadResult>;
+}
+
+export class CreateImageUploadUseCase implements CreateImageUpload {
   readonly #uploadUrlSigner: UploadUrlSigner;
   readonly #imagesRepository: ImagesRepository;
   readonly #idGenerator: IdGenerator;

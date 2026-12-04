@@ -3,11 +3,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Image } from "../image.model.js";
 import { GetImageController } from "./get-image.controller.js";
-import type { GetImageUseCase } from "./get-image.use-case.js";
+import type { GetImage } from "./get-image.use-case.js";
 
 const imageId = "01a237d3-4782-78ae-9f4d-73967cc0e6fd";
 
-const noImage: Image | undefined = undefined;
+const noImage = undefined;
 
 const createEvent = (pathParameters: Record<string, string> | undefined) =>
   // SAFETY: the controller reads only `event.pathParameters`, so the other fields can be omitted.
@@ -23,7 +23,7 @@ const image: Image = {
 };
 
 describe(GetImageController, () => {
-  const execute = vi.fn<GetImageUseCase["execute"]>();
+  const execute = vi.fn<GetImage["execute"]>();
   const controller = new GetImageController({ execute });
 
   beforeEach(() => {

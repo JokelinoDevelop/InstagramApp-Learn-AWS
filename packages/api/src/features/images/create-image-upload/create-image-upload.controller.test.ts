@@ -2,7 +2,7 @@ import type { APIGatewayProxyEventV2 } from "aws-lambda";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CreateImageUploadController } from "./create-image-upload.controller.js";
-import type { CreateImageUploadUseCase } from "./create-image-upload.use-case.js";
+import type { CreateImageUpload } from "./create-image-upload.use-case.js";
 
 const createEvent = (body: string | undefined) =>
   // SAFETY: the controller reads only `event.body`, so the other fields can be omitted.
@@ -14,7 +14,7 @@ const validBody = JSON.stringify({
 });
 
 describe(CreateImageUploadController, () => {
-  const execute = vi.fn<CreateImageUploadUseCase["execute"]>();
+  const execute = vi.fn<CreateImageUpload["execute"]>();
   const controller = new CreateImageUploadController({ execute });
 
   beforeEach(() => {
